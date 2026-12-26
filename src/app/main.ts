@@ -30,7 +30,7 @@ import './art/dragon/animations.css';
 const basePath = schema.string({
   minLength: 1,
   maxLength: 200,
-  pattern: /^\/(?:[A-Za-z0-9_-]+\/)*$/,
+  pattern: /^(?:\.\/|\/(?:[A-Za-z0-9_-]+\/)*)$/,
 });
 
 function readEnvironment(): AppEnvironment {
@@ -40,7 +40,9 @@ function readEnvironment(): AppEnvironment {
   )?.content;
   if (base === undefined || !revision) throw new Error('The page shell is incomplete.');
   const valid = requireValue(basePath.parse(base, 'dv-base'));
-  return { base: valid, baseUrl: new URL(valid, location.origin).href, revision };
+  const baseUrl =
+    valid === './' ? new URL('./', location.href).href : new URL(valid, location.origin).href;
+  return { base: valid, baseUrl, revision };
 }
 
 /** Without a working shell there is no router; show one calm line and a retry. */

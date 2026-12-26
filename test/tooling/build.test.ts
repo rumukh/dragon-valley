@@ -38,7 +38,16 @@ describe('scripts/build.mjs', () => {
     expect(verified.base).toBe(BASE);
     expect(verified.revision).toMatch(/^[0-9a-f]{24}$/);
     const sources = graph().resources.map((resource) => resource.src);
-    for (const member of ['index.html', 'app.js', 'app.css', 'licenses.txt', 'privacy.html']) {
+    for (const member of [
+      'index.html',
+      'app.js',
+      'app.css',
+      'licenses.txt',
+      'privacy.html',
+      'manifest.webmanifest',
+      'assets/icons/icon-192.png',
+      'assets/icons/icon-512.png',
+    ]) {
       expect(sources, `${member} is installable offline`).toContain(BASE + member);
     }
     expect(sources, 'the worker is not a member of the graph it serves').not.toContain(
@@ -153,7 +162,39 @@ describe('scripts/build.mjs', () => {
     expect(readFileSync(join(foreign, 'keep.txt'), 'utf8')).toBe('not a build\n');
   });
 
-  it('rejects a base path that is not an absolute directory', async () => {
+  it('publishes a web app manifest pointing at the built icons and base', () => {
+    const manifest = JSON.parse(
+      readFileSync(join(site.directory, 'manifest.webmanifest'), 'utf8'),
+    ) as {
+      id: string;
+      name: string;
+      short_name: string;
+      start_url: string;
+      scope: string;
+      display: string;
+      icons: { src: string; sizes: string; type: string; purpose: string }[];
+    };
+    expect(manifest.id).toBe(BASE);
+    expect(manifest.start_url).toBe(BASE);
+    expect(manifest.scope).toBe(BASE);
+    expect(manifest.display).toBe('standalone');
+    expect(manifest.icons.map((icon) => `${icon.sizes}:${icon.purpose}`)).toEqual([
+      '192x192:any',
+      '512x512:any',
+      '512x512:maskable',
+    ]);
+    expect(readFileSync(join(site.directory, 'index.html'), 'utf8')).toContain(
+      'rel="manifest" href="./manifest.webmanifest"',
+    );
+  });
+
+  it('supports a relative ./ base for embedded hosts such as itch.io', async () => {
+    const relative = await buildSite({ outDir: join(directory, 'relative'), base: './' });
+    const verified = verifySite(relative.directory);
+    expect(verified.base).toBe('./');
+  });
+
+  it('rejects a base path that is not ./ or an absolute directory', async () => {
     for (const base of ['dragon-valley/', '/dragon-valley', '/../', 'https://example.com/']) {
       await expect(buildSite({ outDir: join(directory, 'bad'), base }), base).rejects.toThrow(
         /Base must be/,

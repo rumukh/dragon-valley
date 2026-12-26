@@ -72,13 +72,13 @@ const KIND_BY_EXTENSION = {
 };
 
 /**
- * Validate a deployment base path such as `/` or `/dragon-valley/`.
+ * Validate a deployment base path such as `/`, `/dragon-valley/`, or `./` (relative).
  * @param {string} base
  */
 export function validateBase(base) {
-  if (typeof base !== 'string' || !/^\/(?:[A-Za-z0-9_-]+\/)*$/.test(base)) {
+  if (typeof base !== 'string' || !/^(?:\.\/|\/(?:[A-Za-z0-9_-]+\/)*)$/.test(base)) {
     throw new Error(
-      `Base must be an absolute directory path such as / or /dragon-valley/ (got ${base}).`,
+      `Base must be ./ or an absolute directory path such as / or /dragon-valley/ (got ${base}).`,
     );
   }
   return base;

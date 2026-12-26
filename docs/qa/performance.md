@@ -11,8 +11,8 @@ is revisited with numbers in hand.
 | ------------------------------------------------------- | ------------ | ------------ | ---------------------------------------------------------------------------------------- |
 | `app.js` as built / gzipped                             | 830 / 265 KB | 765 / 245 KB | the whole game: rules, SDK, screens, inline art; raised from 750 / 250 KB for grades 1-3 |
 | `app.css` as built / gzipped                            | 100 / 20 KB  | 74 / 14 KB   |                                                                                          |
-| Offline pack without its audio                          | 4 MB         | 2.64 MB      | 52 files: data, images, script, style, fonts; raised from 2.5 MB for grades 1-3          |
-| Whole offline pack (`resource-graph.json`)              | 11 MB        | 9.60 MB      | 85 files; the audio is 6.96 MB of it                                                     |
+| Offline pack without its audio                          | 4.25 MB      | 2.64 MB      | 52 files: data, images, script, style, fonts; raised from 2.5 MB for grades 1-3          |
+| Whole offline pack (`resource-graph.json`)              | 11.25 MB     | 9.60 MB      | 85 files; the audio is 6.96 MB of it                                                     |
 | First visit: downloaded before the title (uncompressed) | 1.45 MB      | 1.14 MB      | 341 KB gzipped, as GitHub Pages sends it                                                 |
 | First visit, fast 4G, processor ×4: title ready         | 4 s          | 1.47 s       | first paint 0.29 s (budget 1.5 s)                                                        |
 | First visit, slow 4G, processor ×4: title ready         | 10 s         | 6.66 s       | first paint 1.16 s (budget 3 s)                                                          |
@@ -49,8 +49,11 @@ privacy policy in the grown-ups' area. The build also publishes that policy as `
 
 The phone layout ([app.md](../app.md) §7) adds 5 KB to `app.css`, measured on its branch (Edge,
 development machine): `app.css` is 99.5 / 18.4 KB of its 100 / 20 KB, and the offline pack without
-its audio still 3.99 MB of its 4 MB. Both are at their budgets: the next style or pack change will
-need a raise.
+its audio still 3.99 MB of its 4 MB.
+
+The PWA manifest (`manifest.webmanifest`) and launcher icons (`assets/icons/icon-192.png`,
+`icon-512.png`, 175 KB together) for web installation and Microsoft Store packaging raised the
+offline pack budgets to 4.25 MB without audio (4.17 MB actual) and 11.25 MB whole (11.13 MB actual).
 
 ## What the first screen costs
 

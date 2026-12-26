@@ -11,6 +11,7 @@
  *   assets/**             runtime art, audio and fonts (authoring metadata is not shipped)
  *   licenses.txt          the game's and the bundled SDK's license notices
  *   privacy.html          the privacy policy, from the UI catalog (Google Play links to it)
+ *   manifest.webmanifest  web app manifest for PWA installation and Microsoft Store packaging
  *   resource-graph.json   every file above with bytes + SHA-256 (validated by the SDK validator)
  *   sw.js                 offline worker bundled from the PUBLIC @aegis/browser/offline/worker export
  *   build-report.json     format marker, base, revision and bundle inputs
@@ -174,6 +175,56 @@ export function renderPrivacyPage(catalog) {
 `;
 }
 
+/**
+ * Web app manifest (`manifest.webmanifest`) for PWA installation and Microsoft Store (PWABuilder)
+ * packaging. Icon paths stay relative so the same manifest works at `/`, `/dragon-valley/` and `./`.
+ * @param {string} base
+ */
+export function renderWebManifest(base) {
+  return (
+    JSON.stringify(
+      {
+        id: base,
+        name: 'Dragon Valley: Math Adventure',
+        short_name: 'Dragon Valley',
+        description:
+          'Raise dragons by mastering math, grades 1-3. No ads, no accounts, fully offline.',
+        start_url: base,
+        scope: base,
+        display: 'standalone',
+        orientation: 'any',
+        background_color: '#fff9ee',
+        theme_color: '#8fd3ff',
+        lang: 'en',
+        dir: 'ltr',
+        categories: ['education', 'games', 'kids'],
+        icons: [
+          {
+            src: './assets/icons/icon-192.png',
+            sizes: '192x192',
+            type: 'image/png',
+            purpose: 'any',
+          },
+          {
+            src: './assets/icons/icon-512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'any',
+          },
+          {
+            src: './assets/icons/icon-512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'maskable',
+          },
+        ],
+      },
+      null,
+      2,
+    ) + '\n'
+  );
+}
+
 /** @param {string} output */
 function isPreviousBuild(output) {
   const entries = readdirSync(output);
@@ -253,6 +304,7 @@ export async function buildSite(options = {}) {
       join(stage, 'privacy.html'),
       renderPrivacyPage(readJson(join(root, 'content', 'catalogs', 'en.ui.json'))),
     );
+    writeFileSync(join(stage, 'manifest.webmanifest'), renderWebManifest(base));
     const provisional = describeResources(stage, base);
     const revision = createHash('sha256')
       .update(JSON.stringify(provisional))

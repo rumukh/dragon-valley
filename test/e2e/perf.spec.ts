@@ -40,9 +40,10 @@ const SIZE_BUDGETS = {
   // Raised from 2.5 MB for grades 1-3 (the Lower Valley map sheet and the young screens), then
   // from 3 MB for grade 2: its two backgrounds, the redrawn map sheet and the archived 1.4.0 pack,
   // then from 3.6 / 10.5 MB for Mushroom Hollow and Rainbow Ford: the archived 1.5.0 pack, two
-  // backgrounds, the content and the script.
-  packWithoutAudio: 4 * MB,
-  pack: 11 * MB,
+  // backgrounds, the content and the script, then from 4 / 11 MB for the PWA icons (192 and 512 px)
+  // and web app manifest.
+  packWithoutAudio: 4.25 * MB,
+  pack: 11.25 * MB,
   /** Bytes a first visit downloads before its first screen is ready, uncompressed. */
   // Raised from 1.3 MB for grade 2 (Hundred Hills and Market Square in the content and the script),
   // then from 1.4 MB for Mushroom Hollow and Rainbow Ford (the same).
